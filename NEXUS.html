@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendForge // OS</title>
+    <!-- Tailwind CSS for utility baseline -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- React and ReactDOM CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel for JSX compilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar for Vercel aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F1F1F;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333333;
+        }
+    </style>
+</head>
+<body class="bg-black text-white antialiased">
+    <!-- Clean, Isolated React App Root Container -->
+    <div id="trendforge-app-root"></div>
+    
+    <!-- Isolated Container to prevent IBM script from overwriting your React Application Layout -->
+    <div id="ibm-orchestrate-chat-root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- MOCK DATA SYSTEMS ---
+        const initialFeedData = [
+            { id: 1, platform: 'X', account: '@tech_alpha', text: 'AI agent orchestration frameworks are commoditizing basic wrappers. Value is shifting to proprietary context vectors.', dynamicMetric: '4.2k impressions', shift: '+14.2%', negative: false, time: '2m ago' },
+            { id: 2, platform: 'LinkedIn', account: 'Sarah Jenkins (Growth)', text: 'Unpopular opinion: High-production videos are losing to raw, lo-fi smartphone captures in B2B SaaS marketing. Authenticity metrics are breaking records.', dynamicMetric: '892 interactions', shift: '+22.8%', negative: false, time: '14m ago' },
+            { id: 3, platform: 'Instagram', account: '@design.matrix', text: 'Visual Essay: Why brutalist UI layouts dominate developer tooling trends in 2026.', dynamicMetric: '12.4k views', shift: '-2.1%', negative: true, time: '38m ago' },
+            { id: 4, platform: 'X', account: '@quant_founder', text: 'Vector database sharding strategies for high-frequency contextual generation loops. Read the technical whitepaper below.', dynamicMetric: '1.9k impressions', shift: '+8.4%', negative: false, time: '1h ago' },
+        ];
+
+        const competitorFrictionData = [
+            { id: 1, competitor: 'VeloMedia Inc.', videoTitle: 'Building AI Agents in 10 Minutes', comment: "I tried this but it completely fails when handling asynchronous token expiration. How do you refresh the session context?", gapIdea: "Create a video titled: 'Handling Async Token Expiry in AI Agent Workflows (Fixing Velo Media's Bug)'" },
+            { id: 2, competitor: 'GrowthPulse', videoTitle: 'My 2026 Content Flywheel Architecture', comment: "This architecture works great for B2C but completely violates GDPR and SOC2 compliance structures for enterprise pipelines.", gapIdea: "Create an infographic/video blueprint: 'SOC2 Compliant Automated Content Infrastructure'" },
+            { id: 3, competitor: 'DevStream Studio', videoTitle: 'React 19 Server Components Pitfalls', comment: "You showed the problem with hydration mismatch but didn't actually show how to cleanly decouple the state without Next.js wrappers.", gapIdea: "Create a code-along script: 'Decoupling React 19 Hydration Mismatches Without Next.js Frameworks'" }
+        ];
+
+        const hashtagMatrix = [
+            { tag: '#DevEngine2026', reach: '2.4M', density: 'High', cluster: 'Core Platform Engineering', conversion: '4.8%' },
+            { tag: '#LLMOpsArchitecture', reach: '890K', density: 'Medium', cluster: 'Applied Machine Learning', conversion: '7.2%' },
+            { tag: '#NextJSBrutalism', reach: '420K', density: 'Low', cluster: 'Frontend Design Systems', conversion: '9.1%' },
+            { tag: '#ContextVectorStripping', reach: '180K', density: 'Low', cluster: 'Data Infrastructure Optimization', conversion: '11.4%' }
+        ];
+
+        // --- MAIN DASHBOARD COMPONENT ---
+        function TrendForgeDashboard() {
+            const [activeTab, setActiveTab] = useState('Overview');
+            
+            // Overview state
+            const [feed, setFeed] = useState(initialFeedData);
+            const [pulseCount, setPulseCount] = useState(0);
+
+            // Workspace state
+            const [topicInput, setTopicInput] = useState('Building compliant enterprise AI integrations');
+            const [cognitiveFramework, setCognitiveFramework] = useState('Availability Bias Hook');
+            const [generatedJSON, setGeneratedJSON] = useState(null);
+            const [isGenerating, setIsGenerating] = useState(false);
+
+            // Competitor dynamic states
+            const [scrapedItems, setScrapedItems] = useState(competitorFrictionData);
+            const [newFrictionComment, setNewFrictionComment] = useState('');
+            const [newFrictionVideo, setNewFrictionVideo] = useState('');
+
+            // Simulating a real-time stream tick
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    setPulseCount(prev => prev + 1);
+                    setFeed(prevFeed => prevFeed.map(item => ({
+                        ...item,
+                        shift: (parseFloat(item.shift) + (Math.random() * 0.4 - 0.2)).toFixed(1) + '%'
+                    })));
+                }, 4000);
+                return () => clearInterval(interval);
+            }, []);
+
+            const handlePipelineGeneration = () => {
+                setIsGenerating(true);
+                setTimeout(() => {
+                    const schema = {
+                        "$schema": "https://json.schemastore.org/trendforge-pipeline-v1.json",
+                        "meta": {
+                            "engine_version": "2026.4.1",
+                            "cognitive_framework": cognitiveFramework,
+                            "target_topic": topicInput,
+                            "estimated_retention_index": "94.2%"
+                        },
+                        "pipeline": {
+                            "video_hook": {
+                                "duration_seconds": 3.0,
+                                "framework_applied": cognitiveFramework,
+                                "raw_copy": cognitiveFramework === "Availability Bias Hook" 
+                                    ? `Every enterprise thinks their AI infrastructure is secure—until a single vector leak hits the public domain. Here is the architecture they aren't showing you.`
+                                    : `You've spent $40,000 fine-tuning models that will be completely deprecated next quarter. Stop wasting capital and switch to contextual prompt shifting.`
+                            },
+                            "voiceover": {
+                                "pacing": "145_wpm",
+                                "script_body": "Most development teams spend months rebuilding security wrappers around dynamic APIs. By shifting directly to edge-computed contextual pipelines, you decouple vendor lock-in entirely. Here is the verified 3-step blueprint to achieve deployment parity in under 90 seconds."
+                            },
+                            "visual_asset_prompt": {
+                                "engine": "StableDiffusion-XL-Turbo-v3",
+                                "prompt_string": "Cinematic high-contrast macro capture, dark brutalist server farm, glowing blue fiber-optic architecture pipelines slicing through clean monochrome layout (#000000 canvas), hyper-realistic texture depth, Vercel core styling aesthetic --ar 9:16"
+                            },
+                            "audio_pacing_markers": [
+                                { "timestamp": "0.00s", "frequency_boost": "Sub-Bass Drop (45Hz)", "intensity": "High" },
+                                { "timestamp": "3.00s", "frequency_boost": "White Noise Swoosh Shift", "intensity": "Medium" },
+                                { "timestamp": "12.50s", "frequency_boost": "High-Pass Filter Cutout", "intensity": "Extreme" }
+                            ]
+                        }
+                    };
+                    setGeneratedJSON(JSON.stringify(schema, null, 2));
+                    setIsGenerating(false);
+                }, 750);
+            };
+
+            const addNewFrictionItem = (e) => {
+                e.preventDefault();
+                if(!newFrictionComment || !newFrictionVideo) return;
+                
+                const mockGaps = [
+                    `Create an actionable walkthrough: 'Solving ${newFrictionVideo.slice(0, 15)}... Core Infrastructure Gaps'`,
+                    `Produce an executive brief tackling: '${newFrictionComment.slice(0, 30)}...'`,
+                    `Design an interactive sandbox resolving user query on channel: ${newFrictionVideo}`
+                ];
+
+                const newItem = {
+                    id: Date.now(),
+                    competitor: "External Stream Scraper",
+                    videoTitle: newFrictionVideo,
+                    comment: newFrictionComment,
+                    gapIdea: mockGaps[Math.floor(Math.random() * mockGaps.length)]
+                };
+
+                setScrapedItems([newItem, ...scrapedItems]);
+                setNewFrictionComment('');
+                setNewFrictionVideo('');
+            };
+
+            return (
+                <div className="min-h-screen flex flex-col bg-black border-t-2 border-[#0070F3]">
+                    {/* TOP APPLICATION CONTROL BAR */}
+                    <header className="w-full bg-[#0A0A0A] border-b border-[#1F1F1F] px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4 sticky top-0 z-50">
+                        <div className="flex items-center space-x-3">
+                            <svg width="24" height="24" viewBox="0 0 76 65" fill="none" xmlns="http://www.w3.org/2000/svg" className="transform transition-transform hover:rotate-180 duration-500">
+                                <path d="M37.5 0L75 65H0L37.5 0Z" fill="#FFFFFF"/>
+                            </svg>
+                            <span className="mono tracking-wider text-sm font-bold text-white">TRENDFORGE // <span className="text-[#0070F3]">OS</span></span>
+                            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse hidden sm:inline-block"></div>
+                            <span className="text-[10px] mono text-neutral-500 hidden sm:inline-block">ENG_CORE_V2.26</span>
+                        </div>
+
+                        <nav className="flex bg-black p-1 rounded border border-[#1F1F1F] max-w-full overflow-x-auto">
+                            {['Overview', 'AI Workspace', 'Predictive Engine', 'Competitor Arbitrage'].map((tab) => {
+                                const isActive = activeTab === tab;
+                                return (
+                                    <button
+                                        key={tab}
+                                        onClick={() => setActiveTab(tab)}
+                                        className={`px-4 py-2 text-xs mono uppercase font-medium tracking-tight rounded transition-all duration-200 whitespace-nowrap ${
+                                            isActive 
+                                                ? 'bg-[#1F1F1F] text-white border-b-2 border-[#0070F3]' 
+                                                : 'text-neutral-400 hover:text-white hover:bg-[#0A0A0A]'
+                                        }`}
+                                    >
+                                        {tab}
+                                    </button>
+                                );
+                            })}
+                        </nav>
+                    </header>
+
+                    {/* MAIN WORKSPACE CANVAS */}
+                    <main className="flex-grow p-6 max-w-7xl w-full mx-auto space-y-6 transition-opacity duration-300">
+                        
+                        {/* ================= TAB 1: OVERVIEW ================= */}
+                        {activeTab === 'Overview' && (
+                            <div className="space-y-6 animate-fadeIn">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-5 relative overflow-hidden group">
+                                        <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#0070F3]/10 to-transparent pointer-events-none"></div>
+                                        <p class="text-xs font-medium text-neutral-400 uppercase tracking-wider mono">Total Content Reach</p>
+                                        <p className="text-3xl font-bold mt-2 tracking-tight">1,842,902</p>
+                                        <span className="text-xs text-emerald-400 mono mt-1 block">▲ +18.4% vs previous cycle</span>
+                                    </div>
+                                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-5 relative">
+                                        <p className="text-xs font-medium text-neutral-400 uppercase tracking-wider mono">Average Engagement Rate</p>
+                                        <p className="text-3xl font-bold mt-2 tracking-tight">7.42%</p>
+                                        <span className="text-xs text-neutral-400 mono mt-1 block">● Balanced systemic velocity</span>
+                                    </div>
+                                    <div className="bg-[#0A0A0A] border-2 border-[#0070F3] p-5 relative overflow-hidden group">
+                                        <div className="absolute -right-4 -bottom-4 text-neutral-900 font-bold text-7xl select-none mono pointer-events-none opacity-20">2K+</div>
+                                        <div className="flex items-center justify-between">
+                                            <p className="text-xs font-semibold text-[#0070F3] uppercase tracking-wider mono">⚡ Reel Milestone Burst</p>
+                                            <span className="bg-[#0070F3]/20 text-[#0070F3] text-[10px] px-2 py-0.5 rounded font-bold mono animate-pulse">SURGE DETECTED</span>
+                                        </div>
+                                        <p className="text-2xl font-bold mt-2 tracking-tight text-white">2K+ Views Surge</p>
+                                        <p className="text-xs text-neutral-300 mt-2">Organic distribution engine triggered exponential velocity within the first 120 seconds.</p>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                    <div className="lg:col-span-2 bg-[#0A0A0A] border border-[#1F1F1F] p-6 space-y-4">
+                                        <div className="flex justify-between items-center border-b border-[#1F1F1F] pb-3">
+                                            <h3 className="text-sm font-bold uppercase tracking-wider text-white mono">Cross-Platform Real-Time Trend Fusion</h3>
+                                            <span className="text-[11px] text-neutral-500 mono flex items-center gap-1">
+                                                <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full inline-block animate-ping"></span>
+                                                Stream active (pulses: {pulseCount})
+                                            </span>
+                                        </div>
+                                        
+                                        <div className="space-y-3">
+                                            {feed.map((item) => (
+                                                <div key={item.id} className="p-4 bg-black border border-[#1F1F1F] rounded hover:border-neutral-700 transition-colors">
+                                                    <div className="flex justify-between items-start mb-2">
+                                                        <div className="flex items-center space-x-2">
+                                                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded mono ${
+                                                                item.platform === 'X' ? 'bg-neutral-800 text-white' :
+                                                                item.platform === 'LinkedIn' ? 'bg-blue-900/40 text-blue-300' : 'bg-pink-900/40 text-pink-300'
+                                                            }`}>
+                                                                {item.platform}
+                                                            </span>
+                                                            <span className="text-xs font-medium text-neutral-300 mono">{item.account}</span>
+                                                        </div>
+                                                        <span className="text-[11px] text-neutral-500 font-mono">{item.time}</span>
+                                                    </div>
+                                                    <p className="text-sm text-neutral-200 tracking-normal mb-3 leading-relaxed">{item.text}</p>
+                                                    <div className="flex items-center justify-between text-xs border-t border-[#1F1F1F]/60 pt-2 text-neutral-400 font-mono">
+                                                        <span>Metric: <strong className="text-white">{item.dynamicMetric}</strong></span>
+                                                        <span className={item.negative ? 'text-rose-400' : 'text-emerald-400'}>
+                                                            {item.negative ? '▼' : '▲'} {item.shift}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-6 space-y-4">
+                                        <h3 class="text-sm font-bold uppercase tracking-wider text-white mono border-b border-[#1F1F1F] pb-3">Sentiment Shifts</h3>
+                                        <div className="space-y-4">
+                                            <div>
+                                                <div className="flex justify-between text-xs font-mono mb-1 text-neutral-400">
+                                                    <span>Brutalist UI Aesthetics</span>
+                                                    <span className="text-emerald-400 font-bold">+41.2%</span>
+                                                </div>
+                                                <div className="w-full bg-[#1F1F1F] h-1.5 rounded-full overflow-hidden">
+                                                    <div className="bg-emerald-500 h-full w-[82%]"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div className="flex justify-between text-xs font-mono mb-1 text-neutral-400">
+                                                    <span>No-Code Platform Trust</span>
+                                                    <span className="text-rose-400 font-bold">-18.9%</span>
+                                                </div>
+                                                <div className="w-full bg-[#1F1F1F] h-1.5 rounded-full overflow-hidden">
+                                                    <div className="bg-rose-500 h-full w-[35%]"></div>
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <div className="flex justify-between text-xs font-mono mb-1 text-neutral-400">
+                                                    <span>Proprietary Context Injection</span>
+                                                    <span className="text-[#0070F3] font-bold">+68.5%</span>
+                                                </div>
+                                                <div className="w-full bg-[#1F1F1F] h-1.5 rounded-full overflow-hidden">
+                                                    <div className="bg-[#0070F3] h-full w-[91%]"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <blockquote className="border-l border-[#0070F3] pl-3 py-1 text-xs text-neutral-400 leading-relaxed mt-4">
+                                            <span className="text-white font-semibold block mb-1">System Recommendation:</span>
+                                            Pivot content engine vectors towards low-level context sharding. High engagement yield expected.
+                                        </blockquote>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* ================= TAB 2: AI WORKSPACE ================= */}
+                        {activeTab === 'AI Workspace' && (
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fadeIn">
+                                <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-6 space-y-6">
+                                    <div>
+                                        <h2 className="text-base font-bold text-white uppercase tracking-tight mono">Multimodal Hook & Script Generator</h2>
+                                        <p className="text-xs text-neutral-400 mt-1">Optimize hook hooks for maximum 3-second user behavior retention metrics.</p>
+                                    </div>
+
+                                    <div className="space-y-4">
+                                        <div>
+                                            <label className="block text-xs uppercase mono text-neutral-400 mb-1 font-medium">Core Narrative Theme / Concept Input</label>
+                                            <textarea 
+                                                value={topicInput}
+                                                onChange={(e) => setTopicInput(e.target.value)}
+                                                rows="3" 
+                                                className="w-full bg-black border border-[#1F1F1F] text-sm p-3 focus:outline-none focus:border-[#0070F3] font-mono text-white tracking-wide rounded"
+                                                placeholder="Paste a raw script concept, transcript framework, or dynamic asset notes here..."
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-xs uppercase mono text-neutral-400 mb-1 font-medium">Cognitive Framework Selection</label>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                {[
+                                                    { name: 'Availability Bias Hook', desc: 'Focus on highly visible recent failures' },
+                                                    { name: 'Sunk Cost Fallacy Hook', desc: 'Target capital/time investments' }
+                                                ].map((fw) => (
+                                                    <button
+                                                        key={fw.name}
+                                                        type="button"
+                                                        onClick={() => setCognitiveFramework(fw.name)}
+                                                        className={`p-3 text-left border rounded transition-all ${
+                                                            cognitiveFramework === fw.name 
+                                                                ? 'border-[#0070F3] bg-[#0070F3]/5 text-white' 
+                                                                : 'border-[#1F1F1F] bg-black text-neutral-400 hover:text-white hover:border-neutral-700'
+                                                        }`}
+                                                    >
+                                                        <div className="text-xs font-bold mono">{fw.name}</div>
+                                                        <div className="text-[10px] text-neutral-500 mt-0.5">{fw.desc}</div>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div className="pt-2">
+                                            <button
+                                                type="button"
+                                                onClick={handlePipelineGeneration}
+                                                disabled={isGenerating}
+                                                className="w-full bg-white hover:bg-neutral-200 text-black text-xs font-bold uppercase py-3 px-4 tracking-wider transition-all rounded mono shadow-lg flex items-center justify-center space-x-2"
+                                            >
+                                                {isGenerating ? (
+                                                    <>
+                                                        <span className="w-3 h-3 border-2 border-black border-t-transparent rounded-full animate-spin"></span>
+                                                        <span>Compiling Pipeline Schema...</span>
+                                                    </>
+                                                ) : (
+                                                    <span>⚡ Generate Production Pipeline</span>
+                                                )}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-6 flex flex-col h-full min-h-[450px]">
+                                    <div className="flex justify-between items-center border-b border-[#1F1F1F] pb-3 mb-4">
+                                        <div>
+                                            <h3 className="text-xs font-bold uppercase tracking-wider text-white mono">Structured JSON Schema Pipeline</h3>
+                                            <p className="text-[10px] text-neutral-500 mt-0.5">Automated script & media rendering blueprint output.</p>
+                                        </div>
+                                        {generatedJSON && (
+                                            <button 
+                                                onClick={() => {
+                                                    navigator.clipboard.writeText(generatedJSON);
+                                                    alert('Schema copied to developer clipboard.');
+                                                }}
+                                                className="text-[10px] uppercase font-bold text-neutral-400 hover:text-[#0070F3] border border-[#1F1F1F] px-2 py-1 rounded transition-colors"
+                                            >
+                                                Copy Schema
+                                            </button>
+                                        )}
+                                    </div>
+
+                                    <div className="flex-grow bg-black border border-[#1F1F1F] rounded p-4 overflow-y-auto max-h-[500px]">
+                                        {generatedJSON ? (
+                                            <pre className="text-[11px] font-mono text-emerald-400 whitespace-pre-wrap selection:bg-neutral-800 leading-relaxed">{generatedJSON}</pre>
+                                        ) : (
+                                            <div className="h-full flex flex-col items-center justify-center text-center p-6 text-neutral-600">
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mb-2 opacity-40">
+                                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                                </svg>
+                                                <p className="text-xs font-mono">Pipeline state dormant. Configure arguments and press generate to execute the algorithmic assembly.</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* ================= TAB 3: PREDICTIVE ENGINE ================= */}
+                        {activeTab === 'Predictive Engine' && (
+                            <div className="space-y-6 animate-fadeIn">
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-6 space-y-4">
+                                        <h3 className="text-sm font-bold uppercase tracking-wider text-white mono border-b border-[#1F1F1F] pb-3">Optimal Distribution Schedule</h3>
+                                        <div className="space-y-4">
+                                            <div className="p-4 bg-black border border-[#1F1F1F] border-l-2 border-l-[#0070F3]">
+                                                <span className="text-[10px] text-[#0070F3] font-bold block uppercase mono">Primary Target Window</span>
+                                                <span className="text-xl font-bold block text-white mt-1">14:15 - 15:30 <span className="text-xs text-neutral-400 mono font-normal">UTC</span></span>
+                                                <p className="text-xs text-neutral-400 mt-2">Maximum historical executive developer concentration verified across Western European and East Coast clusters.</p>
+                                            </div>
+                                            <div className="p-4 bg-black border border-[#1F1F1F]">
+                                                <span className="text-[10px] text-purple-400 block uppercase mono">Algorithmic Buffer Mode</span>
+                                                <span className="text-xl font-bold block text-white mt-1">19:45 <span className="text-xs text-neutral-400 mono font-normal">UTC</span></span>
+                                                <p className="text-xs text-neutral-400 mt-2">Secondary wave targeting high-volume casual feed interaction patterns.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="lg:col-span-2 bg-[#0A0A0A] border border-[#1F1F1F] p-6 space-y-4">
+                                        <h3 className="text-sm font-bold uppercase tracking-wider text-white mono border-b border-[#1F1F1F] pb-3">AI Hashtag Recommendation Matrix</h3>
+                                        <div className="overflow-x-auto">
+                                            <table className="w-full text-left font-mono text-xs text-neutral-300">
+                                                <thead>
+                                                    <tr className="border-b border-[#1F1F1F] text-neutral-500 uppercase">
+                                                        <th className="pb-2">Hashtag Target</th>
+                                                        <th className="pb-2">Est. Cluster Reach</th>
+                                                        <th className="pb-2">Competitive Density</th>
+                                                        <th className="pb-2 text-right">Opt. Conversion Yield</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-[#1F1F1F]">
+                                                    {hashtagMatrix.map((matrix, idx) => (
+                                                        <tr key={idx} className="hover:bg-black/50 transition-colors">
+                                                            <td className="py-3 font-bold text-white text-sm">{matrix.tag}</td>
+                                                            <td className="py-3 text-neutral-400">{matrix.reach}</td>
+                                                            <td className="py-3">
+                                                                <span className={`px-1.5 py-0.5 rounded text-[10px] ${
+                                                                    matrix.density === 'High' ? 'bg-rose-950 text-rose-300' :
+                                                                    matrix.density === 'Medium' ? 'bg-amber-950 text-amber-300' : 'bg-emerald-950 text-emerald-300'
+                                                                }`}>
+                                                                    {matrix.density}
+                                                                </span>
+                                                            </td>
+                                                            <td className="py-3 text-right text-emerald-400 font-bold">{matrix.conversion}</td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-6">
+                                    <h3 className="text-sm font-bold uppercase tracking-wider text-white mono border-b border-[#1F1F1F] pb-3 mb-4">Historical Performance Benchmarks vs Upcoming Trend Waves</h3>
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full text-left font-mono text-xs text-neutral-300">
+                                            <thead>
+                                                <tr className="border-b border-[#1F1F1F] text-neutral-500 uppercase">
+                                                    <th className="pb-2">Content Pillar Archetype</th>
+                                                    <th className="pb-2">Historical Baseline Retention</th>
+                                                    <th className="pb-2">Upcoming Trend Wave Purity</th>
+                                                    <th className="pb-2">Algorithmic Priority Score</th>
+                                                    <th className="pb-2 text-right">Status State</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-[#1F1F1F]">
+                                                <tr className="hover:bg-black/40">
+                                                    <td className="py-4 font-bold text-white">Brutalist Infrastructure Essays</td>
+                                                    <td className="py-4">64.2% at 30s</td>
+                                                    <td className="py-4 text-cyan-400 font-medium">9.2 / 10 (Hyper-Velocity)</td>
+                                                    <td className="py-4">
+                                                        <div className="w-24 bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                                            <div className="bg-[#0070F3] h-full w-[95%]"></div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="py-4 text-right text-emerald-400 font-bold">CRITICAL DEPLOY</td>
+                                                </tr>
+                                                <tr className="hover:bg-black/40">
+                                                    <td className="py-4 font-bold text-white">Live System Refactoring Logues</td>
+                                                    <td className="py-4">48.9% at 30s</td>
+                                                    <td className="py-4 text-amber-400 font-medium">6.4 / 10 (Moderate Wave)</td>
+                                                    <td className="py-4">
+                                                        <div className="w-24 bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                                            <div className="bg-[#0070F3] h-full w-[65%]"></div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="py-4 text-right text-neutral-400">STANDBY QUEUE</td>
+                                                </tr>
+                                                <tr className="hover:bg-black/40">
+                                                    <td className="py-4 font-bold text-white">General SaaS Market Recaps</td>
+                                                    <td className="py-4">22.1% at 30s</td>
+                                                    <td className="py-4 text-rose-400 font-medium">2.1 / 10 (Saturated Sector)</td>
+                                                    <td className="py-4">
+                                                        <div className="w-24 bg-neutral-800 h-2 rounded-full overflow-hidden">
+                                                            <div className="bg-[#0070F3] h-full w-[15%]"></div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="py-4 text-right text-rose-500">DEPRECATED</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* ================= TAB 4: COMPETITOR ARBITRAGE ================= */}
+                        {activeTab === 'Competitor Arbitrage' && (
+                            <div className="space-y-6 animate-fadeIn">
+                                <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-4 text-xs text-neutral-400 tracking-wide font-mono flex items-center justify-between">
+                                    <span>🎯 SCRAPING CORE: Target channels continually queried for unsolved technical issues and market gaps.</span>
+                                    <span className="text-white bg-[#1F1F1F] px-2 py-0.5 rounded text-[10px]">ACTIVE ENGINE</span>
+                                </div>
+
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                                    <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-5 space-y-4 h-fit">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-white mono">Inject Mock Scraped Comment</h3>
+                                        <form onSubmit={addNewFrictionItem} className="space-y-3">
+                                            <div>
+                                                <label className="block text-[10px] uppercase font-bold tracking-tight text-neutral-400 mb-1 mono">Competitor Video Title</label>
+                                                <input 
+                                                    type="text"
+                                                    value={newFrictionVideo}
+                                                    onChange={(e) => setNewFrictionVideo(e.target.value)}
+                                                    placeholder="e.g., How to Scale Redis in 2026"
+                                                    className="w-full bg-black border border-[#1F1F1F] text-xs p-2.5 focus:outline-none focus:border-[#0070F3] font-mono text-white rounded"
+                                                />
+                                            </div>
+                                            <div>
+                                                <label className="block text-[10px] uppercase font-bold tracking-tight text-neutral-400 mb-1 mono">Scraped Audience Comment / Friction Point</label>
+                                                <textarea 
+                                                    rows="3"
+                                                    value={newFrictionComment}
+                                                    onChange={(e) => setNewFrictionComment(e.target.value)}
+                                                    placeholder="e.g., This doesn't account for zero-downtime multi-region failover. What happens to write locks?"
+                                                    className="w-full bg-black border border-[#1F1F1F] text-xs p-2.5 focus:outline-none focus:border-[#0070F3] font-mono text-white rounded"
+                                                />
+                                            </div>
+                                            <button 
+                                                type="submit" 
+                                                className="w-full bg-white text-black font-mono font-bold text-[11px] py-2 uppercase tracking-wide hover:bg-neutral-200 transition-colors rounded"
+                                            >
+                                                Simulate Stream Ingestion
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <div className="lg:col-span-2 space-y-4">
+                                        <div className="bg-[#0A0A0A] border border-[#1F1F1F] p-4">
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs uppercase text-neutral-500 font-bold border-b border-[#1F1F1F] pb-2 mb-3">
+                                                <span>Raw Audience Friction Data</span>
+                                                <span className="text-[#0070F3]">Derived Content Hook Transformation Gaps</span>
+                                            </div>
+
+                                            <div className="space-y-4 max-h-[500px] overflow-y-auto pr-1">
+                                                {scrapedItems.map((item) => (
+                                                    <div key={item.id} className="grid grid-cols-1 md:grid-cols-2 gap-4 p-3 bg-black border border-[#1F1F1F] hover:border-neutral-800 transition-all rounded">
+                                                        <div className="space-y-1">
+                                                            <div className="flex items-center justify-between">
+                                                                <span className="text-[10px] text-neutral-400 font-bold tracking-tight bg-neutral-900 px-1.5 py-0.5 rounded">{item.competitor}</span>
+                                                            </div>
+                                                            <p className="text-[11px] text-neutral-300 font-semibold italic mt-1 font-sans">"{item.videoTitle}"</p>
+                                                            <p className="text-xs text-rose-300/90 leading-relaxed font-mono mt-2 bg-rose-950/20 p-2 border border-rose-950/60 rounded">
+                                                                {item.comment}
+                                                            </p>
+                                                        </div>
+
+                                                        <div className="flex flex-col justify-between border-t md:border-t-0 md:border-l border-[#1F1F1F] pt-2 md:pt-0 md:pl-4">
+                                                            <div className="space-y-1">
+                                                                <span className="text-[10px] text-emerald-400 font-bold tracking-wider uppercase block">⚡ CONTENT OPPORTUNITY DETECTED</span>
+                                                                <p className="text-xs text-white font-mono font-medium leading-relaxed bg-emerald-950/20 p-2 border border-emerald-950/60 rounded">
+                                                                    {item.gapIdea}
+                                                                </p>
+                                                            </div>
+                                                            <button 
+                                                                onClick={() => {
+                                                                    setTopicInput(item.gapIdea);
+                                                                    setActiveTab('AI Workspace');
+                                                                }}
+                                                                className="mt-3 text-[10px] self-start font-bold uppercase tracking-wider bg-[#1F1F1F] hover:bg-white hover:text-black border border-neutral-800 px-3 py-1 rounded transition-all text-neutral-300 mono"
+                                                            >
+                                                                Send to Generation Engine →
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        )}
+
+                    </main>
+
+                    <footer className="w-full bg-[#0A0A0A] border-t border-[#1F1F1F] mt-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-neutral-500 text-[11px] mono">
+                        <div className="flex items-center space-x-4">
+                            <span>SYSTEM STATUS: <strong className="text-emerald-400">NOMINAL</strong></span>
+                            <span>•</span>
+                            <span>INGESTION LAYER: <strong class="text-white">ACTIVE</strong></span>
+                        </div>
+                        <div>
+                            <span>© 2026 TrendForge Technologies Global. Powered by React 18 & Vercel Design Spec.</span>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        // Render React into its own explicit root container
+        const root = ReactDOM.createRoot(document.getElementById('trendforge-app-root'));
+        root.render(<TrendForgeDashboard />);
+    </script>
+
+    <!-- IBM watsonx Orchestrate Assistant Script Configuration -->
+    <script>
+      window.wxOConfiguration = {
+        orchestrationID: "22b6f209aa504add941e8dc68390883e_9c0e408b-94c3-404e-bf4b-a0236293d36f",
+        hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+        // Crucial Fix: Changed hook target from "root" to its own custom element to fix layout overwrite collisions
+        rootElementID: "ibm-orchestrate-chat-root", 
+        deploymentPlatform: "ibmcloud",
+        crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/22b6f209aa504add941e8dc68390883e:9c0e408b-94c3-404e-bf4b-a0236293d36f::",
+        chatOptions: {
+            agentId: "02923607-a664-46d2-bd24-4074f259b64a", 
+        }
+      };
+      setTimeout(function () {
+        const script = document.createElement('script');
+        script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+        script.addEventListener('load', function () {
+            if (typeof wxoLoader !== 'undefined') {
+                wxoLoader.init();
+            }
+        });
+        document.head.appendChild(script);
+      }, 0);                     
+    </script>
+</body>
+</html>
